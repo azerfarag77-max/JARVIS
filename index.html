@@ -1,0 +1,675 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS | Luxury Car Rental</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+
+    <style>
+        .fleet-section {
+            padding: 100px 7%;
+            background: #0b0b0b;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            color: #ff6600;
+            letter-spacing: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .section-heading h2 {
+            font-size: 42px;
+            color: white;
+            margin: 20px 0;
+        }
+
+        .section-heading h2 span {
+            color: #ff6600;
+        }
+
+        .section-heading p {
+            color: #999;
+            font-size: 16px;
+        }
+
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .car-card {
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff6600;
+            box-shadow: 0 10px 30px rgba(255, 102, 0, 0.12);
+        }
+
+        .car-image {
+            height: 230px;
+            background: #101010;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 15px;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: 0.4s;
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.07);
+        }
+
+        .car-info {
+            padding: 25px;
+        }
+
+        .car-category {
+            color: #ff6600;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .car-info h3 {
+            color: white;
+            font-size: 23px;
+            margin: 12px 0;
+        }
+
+        .car-info p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .car-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #292929;
+        }
+
+        .car-price {
+            color: #ff6600;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .car-price small {
+            color: #999;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .car-button {
+            background: #ff6600;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .car-button:hover {
+            background: #e65c00;
+        }
+
+        /* Fleet Search & Filter */
+        .fleet-filter {
+            max-width: 1100px;
+            margin: 0 auto 35px;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1.2fr auto;
+            gap: 15px;
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 14px;
+        }
+
+        .fleet-filter input,
+        .fleet-filter select {
+            width: 100%;
+            min-width: 0;
+            padding: 13px 15px;
+            background: #0b0b0b;
+            color: #fff;
+            border: 1px solid #333;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .fleet-filter input:focus,
+        .fleet-filter select:focus {
+            border-color: #ff6600;
+        }
+
+        .fleet-filter select option {
+            background: #151515;
+            color: #fff;
+        }
+
+        .fleet-filter button {
+            padding: 13px 20px;
+            background: #ff6600;
+            color: #fff;
+            border: 0;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .fleet-filter button:hover {
+            background: #e65c00;
+        }
+
+        .filter-result {
+            color: #999;
+            text-align: center;
+            margin: 0 0 25px;
+            font-size: 14px;
+        }
+
+        .no-cars-found {
+            display: none;
+            grid-column: 1 / -1;
+            color: #999;
+            text-align: center;
+            padding: 40px 15px;
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .fleet-filter {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .fleet-filter {
+                grid-template-columns: 1fr;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .fleet-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .fleet-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .fleet-section {
+                padding: 70px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            JARVIS<span>.</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="index.html#fleet">Our Fleet</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+
+            <li><a href="#contact">Login</a></li>
+            <li><a href="#contact">Register</a></li>
+        </ul>
+
+        <div class="nav-button">
+            <a href="index.html#fleet">Explore Cars</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">
+                PREMIUM CAR RENTAL EXPERIENCE
+            </div>
+
+            <h1>
+                DRIVE YOUR<br>
+                <span>DREAMS.</span>
+            </h1>
+
+            <p>
+                Experience luxury, performance, and freedom.
+                Choose your dream car and enjoy every moment
+                behind the wheel.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#fleet" class="btn-primary">
+                    Explore Cars
+                </a>
+
+                <a href="#about" class="btn-secondary">
+                    Discover More
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>14<span>+</span></h3>
+                    <p>Luxury Cars</p>
+                </div>
+
+                <div class="stat">
+                    <h3>1K<span>+</span></h3>
+                    <p>Happy Clients</p>
+                </div>
+
+                <div class="stat">
+                    <h3>24<span>/7</span></h3>
+                    <p>Customer Support</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="car-glow"></div>
+
+            <img
+                src="assets/images/mercedes_g_class.png"
+                alt="Mercedes-Benz G-Class Luxury SUV"
+                class="hero-car"
+            >
+        </div>
+    </section>
+
+    <section class="fleet-section" id="fleet">
+        <div class="section-heading">
+            <span class="section-tag">
+                OUR COLLECTION
+            </span>
+
+            <h2>
+                EXPLORE OUR <span>FLEET</span>
+            </h2>
+
+            <p>
+                Discover our exclusive collection of luxury vehicles.
+            </p>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="fleet-filter">
+            <input
+                type="search"
+                id="carSearch"
+                placeholder="Search by car name..."
+                aria-label="Search by car name"
+            >
+
+            <select id="brandFilter" aria-label="Filter by brand">
+                <option value="">All Brands</option>
+                <option value="BMW">BMW</option>
+                <option value="AUDI">Audi</option>
+                <option value="BENTLEY">Bentley</option>
+                <option value="FERRARI">Ferrari</option>
+                <option value="GAC">GAC</option>
+                <option value="MERCEDES-BENZ">Mercedes-Benz</option>
+                <option value="PORSCHE">Porsche</option>
+                <option value="RANGE ROVER">Range Rover</option>
+            </select>
+
+            <select id="priceFilter" aria-label="Filter by daily price">
+                <option value="">Any Daily Price</option>
+                <option value="5000">Up to 5,000 EGP</option>
+                <option value="8000">Up to 8,000 EGP</option>
+                <option value="12000">Up to 12,000 EGP</option>
+                <option value="18000">Up to 18,000 EGP</option>
+                <option value="25000">Up to 25,000 EGP</option>
+            </select>
+
+            <button type="button" id="resetFilters">Reset</button>
+        </div>
+
+        <p class="filter-result" id="filterResult">
+            Showing all 14 cars
+        </p>
+
+        <div class="fleet-grid">
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/bmw.png" alt="BMW">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">BMW</span>
+                    <h3>BMW Luxury</h3>
+                    <p>Experience premium German engineering and performance.</p>
+                    <div class="car-footer">
+                        <div class="car-price">9,500 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/BMW (2).png" alt="BMW">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">BMW</span>
+                    <h3>BMW Sport</h3>
+                    <p>A sporty luxury vehicle with a powerful design.</p>
+                    <div class="car-footer">
+                        <div class="car-price">7,500 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/BMW (3).png" alt="BMW">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">BMW</span>
+                    <h3>BMW Sedan</h3>
+                    <p>Comfort, elegance, and outstanding driving experience.</p>
+                    <div class="car-footer">
+                        <div class="car-price">7,000 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/bmw_x5.png" alt="BMW X5">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">BMW</span>
+                    <h3>BMW X5</h3>
+                    <p>A premium SUV combining comfort and performance.</p>
+                    <div class="car-footer">
+                        <div class="car-price">9,000 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/Audi.png" alt="Audi">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">AUDI</span>
+                    <h3>Audi Luxury</h3>
+                    <p>Modern technology and refined luxury.</p>
+                    <div class="car-footer">
+                        <div class="car-price">7,500 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/bentlii.png" alt="Bentley">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">BENTLEY</span>
+                    <h3>Bentley Luxury</h3>
+                    <p>Exceptional craftsmanship and exclusive luxury.</p>
+                    <div class="car-footer">
+                        <div class="car-price">22,000 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/ferrari.png" alt="Ferrari">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">FERRARI</span>
+                    <h3>Ferrari Sport</h3>
+                    <p>Italian performance with an unmistakable design.</p>
+                    <div class="car-footer">
+                        <div class="car-price">25,000 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/GAC.png" alt="GAC">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">GAC</span>
+                    <h3>GAC Premium</h3>
+                    <p>Modern styling with a comfortable driving experience.</p>
+                    <div class="car-footer">
+                        <div class="car-price">5,000 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/mercedes.png" alt="Mercedes">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">MERCEDES-BENZ</span>
+                    <h3>Mercedes Luxury</h3>
+                    <p>Luxury, sophistication, and exceptional comfort.</p>
+                    <div class="car-footer">
+                        <div class="car-price">8,000 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/mercedes (2).png" alt="Mercedes">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">MERCEDES-BENZ</span>
+                    <h3>Mercedes Sport</h3>
+                    <p>Sporty styling with premium Mercedes comfort.</p>
+                    <div class="car-footer">
+                        <div class="car-price">8,500 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/mercedes (3).png" alt="Mercedes">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">MERCEDES-BENZ</span>
+                    <h3>Mercedes AMG</h3>
+                    <p>Performance-inspired design and driving excitement.</p>
+                    <div class="car-footer">
+                        <div class="car-price">11,000 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/mercedes_g_class.png" alt="Mercedes G Class">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">MERCEDES-BENZ</span>
+                    <h3>Mercedes G-Class</h3>
+                    <p>An iconic luxury SUV with a bold character.</p>
+                    <div class="car-footer">
+                        <div class="car-price">14,000 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/porsche_911.png" alt="Porsche 911">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">PORSCHE</span>
+                    <h3>Porsche 911</h3>
+                    <p>Legendary sports car performance and design.</p>
+                    <div class="car-footer">
+                        <div class="car-price">18,000 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="assets/images/range_rover.png" alt="Range Rover">
+                </div>
+                <div class="car-info">
+                    <span class="car-category">RANGE ROVER</span>
+                    <h3>Range Rover</h3>
+                    <p>Luxury SUV comfort with a distinctive presence.</p>
+                    <div class="car-footer">
+                        <div class="car-price">12,000 EGP <small>/ day</small></div>
+                        <a href="#fleet" class="car-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-cars-found" id="noCarsFound">
+                No cars match your search. Try different filters.
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <h2>
+            ABOUT <span>JARVIS</span>
+        </h2>
+        <p>
+            JARVIS provides a premium car rental experience
+            with luxury vehicles and exceptional service.
+        </p>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>
+            CONTACT <span>US</span>
+        </h2>
+        <p>
+            Your journey starts here.
+        </p>
+    </section>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const carCards = Array.from(document.querySelectorAll(".fleet-grid .car-card"));
+        const searchInput = document.getElementById("carSearch");
+        const brandFilter = document.getElementById("brandFilter");
+        const priceFilter = document.getElementById("priceFilter");
+        const resetButton = document.getElementById("resetFilters");
+        const resultText = document.getElementById("filterResult");
+        const noCarsFound = document.getElementById("noCarsFound");
+
+        function filterCars() {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            const selectedBrand = brandFilter.value.toLowerCase();
+            const maxPrice = priceFilter.value ? Number(priceFilter.value) : Infinity;
+
+            let visibleCount = 0;
+
+            carCards.forEach(function (card) {
+                const name = card.querySelector("h3")?.textContent.toLowerCase() || "";
+                const brand = card.querySelector(".car-category")?.textContent.trim().toLowerCase() || "";
+                const priceText = card.querySelector(".car-price")?.textContent || "";
+                const price = Number(priceText.replace(/[^0-9]/g, "")) || 0;
+
+                const matches =
+                    (name.includes(searchTerm) || brand.includes(searchTerm)) &&
+                    (!selectedBrand || brand === selectedBrand) &&
+                    price <= maxPrice;
+
+                card.style.display = matches ? "" : "none";
+
+                if (matches) {
+                    visibleCount++;
+                }
+            });
+
+            resultText.textContent = "Showing " + visibleCount + " of " + carCards.length + " cars";
+            noCarsFound.style.display = visibleCount === 0 ? "block" : "none";
+        }
+
+        searchInput.addEventListener("input", filterCars);
+        brandFilter.addEventListener("change", filterCars);
+        priceFilter.addEventListener("change", filterCars);
+
+        resetButton.addEventListener("click", function () {
+            searchInput.value = "";
+            brandFilter.value = "";
+            priceFilter.value = "";
+            filterCars();
+        });
+
+        filterCars();
+    });
+    </script>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/animations.js"></script>
+
+</body>
+</html>
